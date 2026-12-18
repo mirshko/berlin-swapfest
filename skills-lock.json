@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "disco": {
+      "commit": "0c58f90e87eb514e2ab685b65384bab337afb6fe",
+      "computedHash": "001a9bcaf83c366077aba3472dd35822c9a3dd5fab6468e3d7dfe08a9cc0011a",
+      "skillPath": "skills/disco/SKILL.md",
+      "source": "letsdiscodev/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
