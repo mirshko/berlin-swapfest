@@ -16,23 +16,21 @@ import HeroEventDetails from "./hero-event-details.astro";
 
   <Title />
 
-  {
-    EVENT_DATE ? (
-      <HeroEventDetails eventDate={EVENT_DATE} />
-    ) : (
-      <Fragment>
-        <p aria-hidden="true" class="faq-header tilt-left">
-          We're taking a break
-        </p>
+  {EVENT_DATE ? (
+    <HeroEventDetails eventDate={EVENT_DATE} />
+  ) : (
+    <Fragment>
+      <p aria-hidden="true" class="faq-header tilt-left">
+        We're taking a break
+      </p>
 
-        <p aria-hidden="true" class="faq-header tilt-right">
-          back in 2027
-        </p>
+      <p aria-hidden="true" class="faq-header tilt-right">
+        back in 2027
+      </p>
 
-        <p class="sr-only">We're taking a break, back soon!</p>
-      </Fragment>
-    )
-  }
+      <p class="sr-only">We're taking a break, back soon!</p>
+    </Fragment>
+  )}
 </header>
 
 {EVENT_DATE && <FlyerTabs eventDate={EVENT_DATE} />}

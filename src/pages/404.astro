@@ -1,0 +1,25 @@
+---
+import Background from "../components/background.astro";
+import Footer from "../components/footer.astro";
+import Title from "../components/title.astro";
+import Layout from "../layouts/layout.astro";
+---
+
+<Layout>
+  <header
+    class:list={[
+      "relative grid place-items-center pt-10 pb-20 text-center",
+      "border-b",
+      "mb-20",
+    ]}
+  >
+    <Background />
+
+    <Title />
+
+    <p class="faq-header tilt-left">404</p>
+    <p class="faq-header tilt-right">Not Found</p>
+  </header>
+
+  <Footer />
+</Layout>

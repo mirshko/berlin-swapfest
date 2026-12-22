@@ -51,81 +51,77 @@ const data = await Promise.all(
 ---
 
 <Layout title={`Media | ${TITLE}`}>
-  <header
-    class="relative grid place-items-center border-b pt-10 pb-20 text-center"
-  >
+  <header class="relative grid place-items-center border-b pt-10 pb-20 text-center">
     <Background />
 
-    <a href="/"><Title /></a>
+    <a href="/">
+      <Title />
+    </a>
 
     <p class="faq-header tilt-left">Media</p>
   </header>
 
-  <main
-    class="mx-auto grid w-full max-w-7xl place-items-center px-5 pt-20 pb-20 text-center"
-  >
+  <main class="mx-auto grid w-full max-w-7xl place-items-center px-5 pt-20 pb-20 text-center">
     <div class="space-y-10 sm:space-y-25">
-      {
-        data
-          .toSorted((a, b) => +new Date(b.date) - +new Date(a.date))
-          .filter((event) => event.photos.some((photo) => !!photo.image))
-          .map((event, index) => (
-            <article class="space-y-10">
-              <div class="flex flex-col items-center">
-                <h3
-                  class:list={[
-                    "faq-header inline-block",
-                    {
-                      "tilt-right": index % 2 === 0,
-                      "tilt-left": index % 2 === 1,
-                    },
-                  ]}
-                >
-                  {format(event.date, "MMMM do, yyyy")}
-                </h3>
-
-                <p
-                  class:list={[
-                    "faq-header inline-block",
-                    {
-                      "tilt-right": index % 2 === 1,
-                      "tilt-left": index % 2 === 0,
-                    },
-                  ]}
-                >
-                  {`at ${event.location}`}
-                </p>
-              </div>
-
-              <Masonry
-                breakpointCols={{
-                  default: 4,
-                  1024: 3,
-                  768: 2,
-                  640: 1,
-                }}
-                class="gap-5"
-                sortByHeight
+      {data
+        .toSorted((a, b) => +new Date(b.date) - +new Date(a.date))
+        .filter((event) => event.photos.some((photo) => photo.image))
+        .map((event, index) => (
+          <article class="space-y-10">
+            <div class="flex flex-col items-center">
+              <h3
+                class:list={[
+                  "faq-header inline-block",
+                  {
+                    "tilt-right": index % 2 === 0,
+                    "tilt-left": index % 2 === 1,
+                  },
+                ]}
               >
-                {event.photos
-                  .filter((photo) => !!photo.image)
-                  .map((photo) => (
-                    <ImageLightbox>
-                      <Picture
-                        alt={photo.alt}
-                        class:list="rounded-sm mb-5"
-                        draggable="false"
-                        formats={["avif", "webp"]}
-                        loading="lazy"
-                        quality="high"
-                        src={photo.image as ImageMetadata}
-                      />
-                    </ImageLightbox>
-                  ))}
-              </Masonry>
-            </article>
-          ))
-      }
+                {format(event.date, "MMMM do, yyyy")}
+              </h3>
+
+              <p
+                class:list={[
+                  "faq-header inline-block",
+                  {
+                    "tilt-right": index % 2 === 1,
+                    "tilt-left": index % 2 === 0,
+                  },
+                ]}
+              >
+                {`at ${event.location}`}
+              </p>
+            </div>
+
+            <Masonry
+              breakpointCols={{
+                default: 4,
+                1024: 3,
+                768: 2,
+                640: 1,
+              }}
+              class="gap-5"
+              sortByHeight
+            >
+              {event.photos
+                .filter((photo) => photo.image)
+                .map((photo) => (
+                  <ImageLightbox>
+                    <Picture
+                      alt={photo.alt}
+                      class:list="rounded-sm mb-5"
+                      draggable="false"
+                      formats={["avif", "webp"]}
+                      loading="lazy"
+                      quality="high"
+                      src={photo.image as ImageMetadata}
+                    />
+                  </ImageLightbox>
+                ))}
+            </Masonry>
+          </article>
+        ))}
     </div>
   </main>
 </Layout>

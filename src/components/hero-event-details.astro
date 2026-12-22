@@ -14,7 +14,9 @@ const { eventDate } = Astro.props;
 <p aria-hidden="true" class="faq-header tilt-left">
   {format(eventDate, "MMMM do, yyyy")}
 </p>
-<p aria-hidden="true" class="faq-header tilt-right">at {LOCATION.NAME}</p>
+<p aria-hidden="true" class="faq-header tilt-right">
+  at {LOCATION.NAME}
+</p>
 
 <p class="sr-only">
   {`${format(eventDate, "MMMM do, yyyy")} at ${LOCATION.NAME}`}
