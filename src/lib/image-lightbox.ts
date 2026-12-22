@@ -1,4 +1,3 @@
-/* eslint-disable unicorn/no-top-level-side-effects */
 /* eslint-disable unicorn/consistent-class-member-order */
 /* eslint-disable unicorn/no-null */
 

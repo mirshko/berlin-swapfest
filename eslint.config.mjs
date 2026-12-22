@@ -18,7 +18,7 @@ export default defineConfig(
   {
     rules: {
       "astro/no-unsafe-inline-scripts": "off",
-      "unicorn/name-replacements": "warn",
+      "unicorn/name-replacements": ["warn", { allowList: { Props: true } }],
     },
   },
 );
