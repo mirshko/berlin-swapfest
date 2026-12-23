@@ -1,7 +1,6 @@
-export const REGISTER_LINK = "https://tickets.swapfest.berlin";
+export const REGISTER_LINK = "https://tickets.swapfest.berlin/seven/";
 
-export const SMOKESIGNAL_LINK =
-  "https://smokesignal.events/did:plc:lyu5ybynh5od5uelivdlto36/3mopsojlizy2s";
+export const ATMORSVP_LINK = "https://atmo.rsvp/p/swapfest.berlin";
 
 export const BLUESKY_LINK = "https://bsky.app/profile/swapfest.berlin";
 
