@@ -23,10 +23,15 @@
 
 	respond /health 200
 
-	# Security headers
+	# Security headers (repeat in handle_errors below for error responses)
 	header {
-		# Prevent some browsers from MIME-sniffing a response away from the declared Content-Type
 		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		X-Permitted-Cross-Domain-Policies "none"
+		Cross-Origin-Opener-Policy "same-origin"
+		Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn-eu.usefathom.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'"
 		# Remove Server header
 		-Server
 	}
@@ -49,7 +54,17 @@
 	# match against direct against HTML file matches, folder-level index.html, and optionally fallback to root index.html
 	try_files {path} {path}.html {path}/index.html{{if .IndexFallback}} /index.html{{end}}
 
-	handle_errors 404 {
+	handle_errors 404 405 {
+		header {
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			X-Permitted-Cross-Domain-Policies "none"
+			Cross-Origin-Opener-Policy "same-origin"
+			Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn-eu.usefathom.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; form-action 'self'"
+			-Server
+		}
 		rewrite * /404.html
 		file_server
 	}
