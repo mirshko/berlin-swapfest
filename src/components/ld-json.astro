@@ -16,8 +16,10 @@ const eventStructuredData: WithContext<Event> = {
   "@context": "https://schema.org",
   "@type": "Event",
   name: "Berlin Swapfest",
-  startDate: `${format(eventDate, "yyyy-MM-dd")}T12:00-01:00`,
-  endDate: `${format(eventDate, "yyyy-MM-dd")}T17:00-01:00`,
+  url: "https://www.swapfest.berlin/",
+  image: ["https://www.swapfest.berlin/og-image.png"],
+  startDate: `${format(eventDate, "yyyy-MM-dd")}T12:00+01:00`,
+  endDate: `${format(eventDate, "yyyy-MM-dd")}T17:00+01:00`,
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   eventStatus: "https://schema.org/EventScheduled",
   location: {
